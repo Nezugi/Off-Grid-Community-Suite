@@ -62,6 +62,13 @@ install_module() {
         cap_name="$(echo "${folder_name:0:1}" | tr '[:lower:]' '[:upper:]')${folder_name:1}"
         sed -i "s|/home/user/.nomad${cap_name}|/home/$USER_NAME/.nomad${cap_name}|g" \
             "$PAGES_DIR/$folder_name/main.py"
+
+        # A few modules (currently: nomadNews) also define a files_path for
+        # a public download directory, using the lowercase folder name
+        # (/home/user/.nomadnetwork/storage/files/<folder_name>). No-op for
+        # modules that don't have this line at all.
+        sed -i "s|/home/user/.nomadnetwork/storage/files/${folder_name}|/home/$USER_NAME/.nomadnetwork/storage/files/${folder_name}|g" \
+            "$PAGES_DIR/$folder_name/main.py"
     fi
 
     # Admin account / password setup
@@ -85,7 +92,8 @@ echo "5) nomadYellow"
 echo "6) nomadBlog"
 echo "7) nomadComBoard"
 echo "8) nomadChat"
-echo "9) All modules"
+echo "9) nomadNews"
+echo "10) All modules"
 echo ""
 
 read -p "Your selection (e.g. 1 3 5): " choices
@@ -101,6 +109,14 @@ for choice in $choices; do
         7) install_module "https://github.com/Nezugi/nomadComBoard"  "comboard"  "admin/create_admin.py"    "no"  ;;
         8) install_module "https://github.com/Nezugi/nomadChat"      "chat"      ""                         "yes" ;;
         9)
+            install_module "https://github.com/Nezugi/nomadNews"     "news"      "create_admin.py"          "no"
+            echo ""
+            echo "NOTE: nomadNews also has an optional LXMF bot for article"
+            echo "submission, subscriptions and the emergency wipe command."
+            echo "It's a separate long-running process, start it yourself:"
+            echo "  cd ~/.nomadnetwork/storage/pages/news && python3 lxmf_bot.py"
+            ;;
+        10)
             install_module "https://github.com/Nezugi/nomadWarehouse" "warehouse" "create_admin.py"          "no"
             install_module "https://github.com/Nezugi/nomadMission"   "mission"   "setup_admin.py"           "no"
             install_module "https://github.com/Nezugi/nomadCalendar"  "calendar"  "setup_admin.py"           "no"
@@ -109,6 +125,12 @@ for choice in $choices; do
             install_module "https://github.com/Nezugi/nomadBlog"      "blog"      "setup.py"                 "no"
             install_module "https://github.com/Nezugi/nomadComBoard"  "comboard"  "admin/create_admin.py"    "no"
             install_module "https://github.com/Nezugi/nomadChat"      "chat"      ""                         "yes"
+            install_module "https://github.com/Nezugi/nomadNews"      "news"      "create_admin.py"          "no"
+            echo ""
+            echo "NOTE: nomadNews also has an optional LXMF bot for article"
+            echo "submission, subscriptions and the emergency wipe command."
+            echo "It's a separate long-running process, start it yourself:"
+            echo "  cd ~/.nomadnetwork/storage/pages/news && python3 lxmf_bot.py"
             ;;
     esac
 done
@@ -218,6 +240,15 @@ add_block "
 \`F4be\`![ Calendar ]\`!\`f\`F777  Events & meetups\`f
 \`F555Shared community calendar. Submit events and recurring meetups.\`f
 \`[-> open nomadCalendar\`:/page/calendar/index.mu]
+
+-="
+fi
+
+if [ ${INSTALLED[news]} ]; then
+add_block "
+\`Ff84\`![ News ]\`!\`f\`F777  Community news portal\`f
+\`F555Categories, editors, breaking news - submit, review, publish, subscribe.\`f
+\`[-> open nomadNews\`:/page/news/index.mu]
 
 -="
 fi
