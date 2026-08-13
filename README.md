@@ -22,6 +22,7 @@ In this project you find an indx.mu for your Node to link them all for easy acce
 |[./nomadMission](https://github.com/Nezugi/nomadMission)|Task board for closed groups with granular permissions|
 |[./nomadWarehouse](https://github.com/Nezugi/nomadWarehouse)|Inventory management with per-category user permissions|
 |[./nomadNews](https://github.com/Nezugi/nomadNews)|Community news portal with editorial workflow, comments and an LXMF bot for submitting, subscribing and reading news|
+|[./nomadBooks](https://github.com/Nezugi/nomadBooks)|Community book catalog with a paginated reader, file/LXMF/website upload, and an LXMF bot for reading and searching books|
 
 ---
 
@@ -37,7 +38,7 @@ Built for real use in an off-grid community. Every tool follows the same philoso
 - **SQLite storage** — simple, reliable, serverless
 - **Consistent UI** — shared header, navigation, and footer across all tools
 
-One exception: **nomadNews**'s LXMF bot (`lxmf_bot.py`) is a manually-started, long-running process that depends on the `rns`/`lxmf` packages already needed by NomadNet itself. Everything else about nomadNews — the website — still follows the same stateless, standard-library-only pattern as every other tool. See its own README for details.
+One exception: **nomadNews** and **nomadBooks** each have an LXMF bot (`lxmf_bot.py`) that is a manually-started, long-running process, depending on the `rns`/`lxmf` packages already needed by NomadNet itself. Everything else about both tools — the website — still follows the same stateless, standard-library-only pattern as every other tool. See their own READMEs for details.
 
 ---
 
@@ -97,6 +98,7 @@ it also creats the index.mu with the tools you choose
 ```text
 pages/
 ├── blog
+├── books
 ├── calendar
 ├── chat
 ├── comboard
